@@ -1,0 +1,124 @@
+.entry {
+  max-width: 42rem;
+  margin: clamp(1.5rem, 8vh, 6rem) auto;
+  padding: 0 1rem;
+  overflow-wrap: anywhere;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+.brand img {
+  object-fit: contain;
+}
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  padding: clamp(1rem, 4vw, 2rem);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--hospital-primary, var(--primaryDark));
+  border-radius: var(--radius);
+}
+.panel h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  line-height: 1.2;
+}
+.panel h2 {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+.panel p {
+  margin: 0;
+}
+.panel > p,
+.support {
+  color: var(--textSecondary);
+}
+.panel .eyebrow {
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 0.875rem;
+  border-left: 3px solid var(--hospital-accent, var(--accent));
+  padding-left: 0.625rem;
+}
+.form {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+.form label {
+  font-weight: 700;
+}
+.actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.support {
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+  font-size: 0.875rem;
+}
+.support a,
+.link {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.error,
+.notice {
+  padding: 0.75rem 1rem;
+  border-radius: calc(var(--radius) / 2);
+}
+.error {
+  color: var(--errorText);
+  background: var(--primaryTint);
+}
+.notice {
+  color: var(--warningText);
+  background: var(--warningTint);
+}
+.details {
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+.details dt {
+  font-size: 0.875rem;
+  color: var(--textSecondary);
+}
+.details dd {
+  margin: 0;
+}
+.secret {
+  display: block;
+  max-width: 100%;
+  padding: 0.75rem;
+  background: var(--navyTint);
+  font-family: monospace;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.choices {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+.choices select {
+  text-overflow: ellipsis;
+}
+@media (max-width: 32rem) {
+  .actions {
+    display: grid;
+  }
+  .actions button {
+    white-space: normal;
+  }
+}

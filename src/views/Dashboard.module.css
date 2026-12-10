@@ -1,0 +1,112 @@
+.dashboard :global(.panel),
+.dashboard :global(.overview-alert),
+.dashboard :global(.button) {
+  border-radius: 6px;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 0 24px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.metric {
+  min-width: 0;
+  padding: 18px 20px;
+}
+
+.metric:not(:nth-child(4n)) {
+  border-right: 1px solid var(--border);
+}
+
+.metric:nth-child(n + 5) {
+  border-top: 1px solid var(--border);
+}
+
+.metric dt {
+  color: var(--textSecondary);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.value {
+  margin: 6px 0 0;
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 600;
+  letter-spacing: -1px;
+}
+
+.metric:nth-child(n + 5) .value {
+  font-size: 26px;
+  line-height: 34px;
+}
+
+.unit {
+  margin-left: 4px;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: normal;
+  color: var(--textSecondary);
+}
+
+.context {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--textSecondary);
+}
+
+.context:global(.danger-text) {
+  color: var(--errorText);
+}
+
+.dashboard :global(.queue-list) {
+  gap: 0;
+}
+
+.dashboard :global(.queue-item) {
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  padding: 16px 8px;
+}
+
+.dashboard :global(.queue-item.emergency) {
+  border-left: 2px solid var(--primary);
+  padding-left: 12px;
+}
+
+.dashboard :global(.chip),
+.dashboard :global(.readiness-note) {
+  border-radius: 4px;
+}
+
+.dashboard :global(.incident-feed-icon),
+.dashboard :global(.alert-icon) {
+  background: transparent;
+  border-radius: 0;
+}
+
+@media (max-width: 1279px) {
+  .metric {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 767px) {
+  .summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .metric:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .metric:nth-child(n + 3) {
+    border-top: 1px solid var(--border);
+  }
+}

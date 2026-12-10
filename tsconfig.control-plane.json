@@ -1,0 +1,20 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noPropertyAccessFromIndexSignature": true
+  },
+  "include": [
+    "next-env.d.ts",
+    "src/public-env.d.ts",
+    "next.config.ts",
+    "src/proxy.ts",
+    "src/lib/host",
+    "src/lib/api",
+    "src/app/platform",
+    "src/components/SurfaceEntry.tsx",
+    "tests/platform-host.spec.ts",
+    "playwright.config.ts"
+  ]
+}

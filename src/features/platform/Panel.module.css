@@ -1,0 +1,70 @@
+.panel:global(.panel) {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
+  min-width: 0;
+}
+
+.heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.panel :global(.toolbar) {
+  margin-bottom: 0;
+}
+
+.panel :global(.details-grid) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px 24px;
+}
+
+.panel :global(.details-grid) > div {
+  min-width: 0;
+}
+
+.panel :global(.details-grid) dt {
+  color: var(--textSecondary);
+  font-size: 12px;
+  line-height: 18px;
+  margin-bottom: 4px;
+}
+
+.panel :global(.details-grid) dd {
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.panel > section {
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.panel > :global(.callout),
+.panel > :global(.muted) {
+  margin: 0;
+}
+
+.panel > :global(.form-actions) {
+  margin-top: 0;
+}
+
+@media (max-width: 767px) {
+  .panel:global(.panel) {
+    padding: 16px;
+  }
+
+  .panel :global(.details-grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .panel :global(.data-table) tr {
+    padding-inline: 0;
+  }
+}
