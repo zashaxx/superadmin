@@ -5,6 +5,7 @@ Based on spec at `spec/SUPER_ADMIN_PANEL.md` and existing `resqAdminPanel/` code
 ## Current State (Already Complete)
 
 The `resqAdminPanel/` standalone application already has:
+
 - ✅ Authentication (password + TOTP, session refresh, sign-out)
 - ✅ Workspace guard, grant selection, authority context
 - ✅ Overview, Tenants, Grants, People, Profile & security
@@ -21,6 +22,7 @@ The `resqAdminPanel/` standalone application already has:
 ## Remaining Work (Phases 5-12)
 
 The main gaps vs. the master prompt are:
+
 1. **Tenant creation workflow** — Create tenant form with slug generation
 2. **Subscription/plan management** — If backend supports it
 3. **Billing/payments** — Only if backend supports it
@@ -33,11 +35,13 @@ The main gaps vs. the master prompt are:
 ### Module 1: Tenant Creation & Slug Generation (Phase 5)
 
 **Files:**
+
 - `src/features/platform/tenants-create.tsx` — Create tenant page
 - `src/features/platform/tenant-slug.ts` — Slug generation/validation (exists, extend)
 - `src/components/platform/TenantCreateForm.tsx` — Form component
 
 **Tasks:**
+
 1. Create tenant creation form with hospital name, email, contact, slug
 2. Auto-generate slug from name (lowercase, URL-friendly)
 3. Validate slug uniqueness via backend
@@ -50,10 +54,12 @@ The main gaps vs. the master prompt are:
 ### Module 2: Subscription & Plan Management (Phase 8)
 
 **Files:**
+
 - `src/features/platform/subscriptions.tsx` — Subscription list
 - `src/features/platform/plans.tsx` — Plan management
 
 **Tasks:**
+
 1. List subscription plans from backend
 2. View tenant subscriptions
 3. Assign/change plans for tenants
@@ -64,10 +70,12 @@ The main gaps vs. the master prompt are:
 ### Module 3: Platform Analytics (Phase 10)
 
 **Files:**
+
 - `src/features/platform/analytics.tsx` — Analytics page
 - `src/components/platform/charts/` — Chart components
 
 **Tasks:**
+
 1. Tenant growth chart
 2. Status distribution
 3. Subscription distribution
@@ -78,18 +86,22 @@ The main gaps vs. the master prompt are:
 ### Module 4: Enhanced Audit Logs (Phase 10)
 
 **Files:**
+
 - `src/features/platform/audit.tsx` — Already exists, enhance
 
 **Tasks:**
+
 1. Add Super Admin action filtering
 2. Export capability check (backend says unavailable — document clearly)
 
 ### Module 5: Platform Settings (Phase 11)
 
 **Files:**
+
 - `src/features/platform/settings.tsx` — Platform settings
 
 **Tasks:**
+
 1. Global configuration view
 2. Feature flags (read-only from backend)
 
@@ -104,6 +116,7 @@ The main gaps vs. the master prompt are:
 ## Verification Checkpoints
 
 After each module:
+
 - `npm run typecheck` passes
 - `npm run lint` passes
 - `npm test` passes
