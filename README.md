@@ -37,6 +37,7 @@ data. Hospital hosts and hospital paths are rejected by this application.
 - Read-only operations and trip tracking, masked people directory, scoped
   support, authority audit and profile/security.
 - Password/TOTP login, in-memory access tokens, cookie refresh, step-up and logout.
+- A credential-free static session-lock broker lets sibling hospital workspaces safely coordinate the shared API refresh cookie.
 - Loading, empty, denied and recoverable error states; responsive RESQ styling.
 
 ## Verify

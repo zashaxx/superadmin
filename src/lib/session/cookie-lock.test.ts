@@ -1,13 +1,25 @@
 import { readFile } from "node:fs/promises";
 import { runInNewContext } from "node:vm";
 import { afterEach, expect, it, vi } from "vitest";
-import { withCookieLock } from "./cookie-lock";
+import { cookieLockOrigin, withCookieLock } from "./cookie-lock";
 import { deferred } from "./deferred.test-helper";
 import { listenForSessionSignals } from "./session-signals";
 
 afterEach(() => {
   vi.useRealTimers();
   vi.unstubAllGlobals();
+});
+
+it("coordinates hospital and platform tabs on their host-only cookie origin", () => {
+  expect(cookieLockOrigin(new URL("https://city-care.resqnepal.com"))).toBe(
+    "https://admin.resqnepal.com",
+  );
+  expect(
+    cookieLockOrigin(new URL("http://city-care.resq.localhost:5174")),
+  ).toBe("http://admin.resq.localhost:5175");
+  expect(cookieLockOrigin(new URL("http://127.0.0.1:5174"))).toBe(
+    "http://127.0.0.1:5174",
+  );
 });
 
 it("the shipped broker admits only its sibling parent and only forwards the two-field signal", async () => {
@@ -57,6 +69,17 @@ it("the shipped broker admits only its sibling parent and only forwards the two-
   expect(persist.mock.calls).toEqual([
     ["resq-console-session-v1", JSON.stringify(signal)],
   ]);
+});
+
+it("ships identical session broker assets in the standalone application and embedded hospital tab", async () => {
+  const [application, hospital] = await Promise.all([
+    readFile(`${import.meta.dirname}/cookie-lock.html`, "utf8"),
+    readFile(
+      `${import.meta.dirname}/../../../public/session-coordination.html`,
+      "utf8",
+    ),
+  ]);
+  expect(hospital).toBe(application);
 });
 
 it("fails closed when origin-scoped Web Locks are unavailable", async () => {

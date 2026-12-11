@@ -49,7 +49,7 @@ describe("scoped console requests", () => {
     vi.stubGlobal(
       "window",
       Object.assign(new EventTarget(), {
-        location: new URL("http://admin.resq.localhost:5174"),
+        location: new URL("http://admin.resq.localhost:5175"),
         document: Object.assign(new EventTarget(), {
           visibilityState: "hidden",
         }),

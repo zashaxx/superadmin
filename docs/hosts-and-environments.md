@@ -9,6 +9,12 @@ forward tenant hosts to it. Untrusted `X-Forwarded-Host` does not override Host.
 | Isolated Playwright fixtures | `http://admin.localhost:5175`      | Not served by this app              | Intercepted `http://api.localhost:5175/api/v1/*` |
 | Intended production          | `https://admin.resqnepal.com`      | `https://<slug>.resqnepal.com`      | `https://api.resqnepal.com`                      |
 
+The hospital app publishes `/session-coordination.html` on the platform origin.
+The static broker carries Web Lock handshakes only; refresh-token requests and
+HttpOnly cookies remain in the browser tab on the API origin. Hospital staff
+sign-in resolves the hostname against the backend tenant registry, then filters
+access assignments and facility permissions against that exact tenant.
+
 The browser calls the API directly with credentials. Configure the backend's
 suffix-validated CORS for the actual origins (including local ports 5174/5175),
 echo the exact origin and allow credentials. Reject lookalike suffixes. Do not

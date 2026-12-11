@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="referrer" content="no-referrer">
+    <title>Session coordination</title>
+  </head>
+  <body>
+    <script>
+      const lock = "resq-console-cookie-v1";
+      const topic = "resq-console-session-v1";
+
+      function isSignal(message) {
+        return message && typeof message === "object" && Object.keys(message).length === 2 &&
+          (message.type === "signout" || message.type === "invalidate") &&
+          typeof message.id === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(message.id);
+      }
+
+      function connect(port) {
+        let channel;
+        try { channel = new BroadcastChannel(topic); } catch { /* Use storage events. */ }
+        const deliver = (message) => { if (isSignal(message)) port.postMessage(message); };
+        channel?.addEventListener("message", ({data}) => deliver(data));
+        window.addEventListener("storage", ({key, newValue}) => {
+          if (key !== topic || !newValue) return;
+          try { deliver(JSON.parse(newValue)); } catch { /* Ignore malformed events. */ }
+        });
+        port.onmessage = ({data}) => {
+          if (!isSignal(data)) return;
+          channel?.postMessage(data);
+          try { localStorage.setItem(topic, JSON.stringify(data)); } catch { /* Storage may be disabled. */ }
+        };
+      }
+
+      // Only the embedding, same-site console can open a private port. No API I/O runs here.
+      window.addEventListener("message", async (event) => {
+        const port = event.ports[0];
+        if (event.source !== parent || parent === window || !port) return;
+        const peer = URL.parse(event.origin);
+        const tenantPort = location.hostname.endsWith(".resq.localhost") ? "5174" : "";
+        if (!peer || !location.hostname.startsWith("admin.") ||
+            peer.protocol !== location.protocol || peer.port !== tenantPort) return;
+        if (peer.hostname.split(".").slice(1).join(".") !== location.hostname.slice(6)) return;
+        if (event.data === topic) { connect(port); return; }
+        if (event.data !== lock) return;
+        try {
+          await navigator.locks.request(lock, () => new Promise((resolve) => {
+            port.onmessage = ({data}) => { if (data === "release") resolve(); };
+            port.postMessage("acquired");
+          }));
+        } catch {
+          port.postMessage("unavailable");
+        } finally {
+          port.close();
+        }
+      });
+    </script>
+  </body>
+</html>

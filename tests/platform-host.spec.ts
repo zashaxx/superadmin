@@ -58,6 +58,7 @@ test("hospital and forged forwarded hosts cannot enter the standalone platform",
         maxRedirects: 0,
       });
       expect(response.status()).toBe(404);
+      // biome-ignore lint/complexity/useLiteralKeys: Headers exposes an index signature.
       expect(response.headers()["location"]).toBeUndefined();
       expect(response.headers()["cache-control"]).toBe("private, no-store");
     }

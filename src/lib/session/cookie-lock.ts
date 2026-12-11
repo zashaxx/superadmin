@@ -17,17 +17,18 @@ export function cookieLockOrigin(page: URL): string {
     return page.origin;
   const coordinator = new URL(page.origin);
   coordinator.hostname = `admin.${suffix}`;
+  // The standalone platform runs on 5175 while hospital workspaces run on 5174.
+  if (suffix.endsWith(".localhost")) coordinator.port = "5175";
   return coordinator.origin;
 }
 
 /** The static sibling frame carries only lock handshakes and invalidation signals. */
 export function coordinationFrame(origin: string): HTMLIFrameElement {
-  const asset = new URL("./cookie-lock.html", import.meta.url);
   const frame = document.createElement("iframe");
   frame.hidden = true;
   frame.title = "Session coordination";
   frame.referrerPolicy = "no-referrer";
-  frame.src = new URL(asset.pathname, origin).href;
+  frame.src = new URL("/session-coordination.html", origin).href;
   return frame;
 }
 

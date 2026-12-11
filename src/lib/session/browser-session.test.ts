@@ -59,7 +59,7 @@ function page() {
   };
   const win = Object.assign(new EventTarget(), {
     document: doc,
-    location: new URL("http://admin.resq.localhost:5174"),
+    location: new URL("http://admin.resq.localhost:5175"),
     navigator: { locks },
     BroadcastChannel: TestChannel,
     localStorage: { setItem: vi.fn() },
@@ -342,7 +342,7 @@ describe("browser session lifecycle", () => {
     for (const label of ["admin", "city-care", "mountain"]) {
       expect(
         cookieLockOrigin(new URL(`http://${label}.resq.localhost:5174`)),
-      ).toBe("http://admin.resq.localhost:5174");
+      ).toBe("http://admin.resq.localhost:5175");
       expect(cookieLockOrigin(new URL(`https://${label}.resqnepal.com`))).toBe(
         "https://admin.resqnepal.com",
       );

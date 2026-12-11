@@ -34,6 +34,8 @@ function route(request: NextRequest, policy: string): NextResponse {
   // an encoded path differently from the downstream filesystem router.
   if (path.includes("%") || path.includes("\\")) return missing();
   const platformPath = /^\/platform(?:\/|$)/i.test(path);
+  const cookieBroker =
+    surface.kind === "platform" && path === "/session-coordination.html";
 
   const localPort = localRoot ? new URL(`http://${authority}`).port : "";
   const configured = RESQ_CONSOLE_BASE_URL
@@ -56,7 +58,8 @@ function route(request: NextRequest, policy: string): NextResponse {
   if (surface.kind === "platform") {
     if (path === "/")
       return NextResponse.redirect(`${platformOrigin}/platform`);
-    if (!platformPath && path !== "/.well-known/resq-console") return missing();
+    if (!platformPath && path !== "/.well-known/resq-console" && !cookieBroker)
+      return missing();
   }
 
   if (legacyLocalHost) {
@@ -87,7 +90,7 @@ export function proxy(request: NextRequest) {
     (localRoot ? URL.parse(`http://${request.headers.get("host")}`)?.port : "");
   const consoleProtocol =
     consoleBase?.protocol ?? (localRoot ? "http:" : "https:");
-  const headers = browserSecurityHeaders({
+  const policyHeaders = browserSecurityHeaders({
     root,
     platformOrigin: `${consoleProtocol}//${platformHost}${consolePort ? `:${consolePort}` : ""}`,
     apiOrigin:
@@ -105,10 +108,29 @@ export function proxy(request: NextRequest) {
   });
   const response = route(
     request,
-    headers["Content-Security-Policy"] ?? "default-src 'none'",
+    policyHeaders["Content-Security-Policy"] ?? "default-src 'none'",
   );
-  for (const [name, value] of Object.entries(headers))
-    response.headers.set(name, value);
+  const cookieBroker =
+    resolveSurface(request.headers.get("host"), root).kind === "platform" &&
+    request.nextUrl.pathname === "/session-coordination.html";
+  if (cookieBroker) {
+    response.headers.set(
+      "Content-Security-Policy",
+      `default-src 'none'; script-src 'unsafe-inline'; frame-ancestors ${consoleProtocol}//admin.${root}${consolePort ? `:${consolePort}` : ""} ${consoleProtocol}//*.${root}${localRoot ? ":5174" : ""}`,
+    );
+    response.headers.delete("X-Frame-Options");
+  } else {
+    response.headers.set(
+      "Content-Security-Policy",
+      policyHeaders["Content-Security-Policy"] ?? "default-src 'none'",
+    );
+  }
+  for (const [name, value] of Object.entries(policyHeaders)) {
+    if (name !== "Content-Security-Policy" && name !== "X-Frame-Options")
+      response.headers.set(name, value);
+    if (name === "X-Frame-Options" && !cookieBroker)
+      response.headers.set(name, value);
+  }
   response.headers.append("Vary", "Host");
   response.headers.set("Cache-Control", "private, no-store");
   response.headers.set("Referrer-Policy", "no-referrer");

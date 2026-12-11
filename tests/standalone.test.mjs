@@ -19,7 +19,12 @@ test("the platform owns its dependency manifest and lockfile", () => {
 });
 
 test("source, public assets and contracts are real local files, not symlinks", () => {
-  for (const path of ["src", "public", "contracts/openapi/baseline.json"]) {
+  for (const path of [
+    "src",
+    "public",
+    "public/session-coordination.html",
+    "contracts/openapi/baseline.json",
+  ]) {
     const entry = lstatSync(new URL(path, root));
     assert.equal(entry.isSymbolicLink(), false);
   }
@@ -31,6 +36,13 @@ test("source, public assets and contracts are real local files, not symlinks", (
     }
   }
   check(fileURLToPath(new URL("src", root)));
+});
+
+test("the cross-workspace cookie lock is a local static broker without credentials", () => {
+  const html = read("public/session-coordination.html");
+  assert.match(html, /resq-console-cookie-v1/);
+  assert.match(html, /postMessage/);
+  assert.doesNotMatch(html, /(?:accessToken|refreshToken|Authorization):/i);
 });
 
 test("only the platform surface is shipped as application routes", () => {

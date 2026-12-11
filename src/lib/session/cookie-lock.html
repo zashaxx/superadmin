@@ -37,8 +37,9 @@
         const port = event.ports[0];
         if (event.source !== parent || parent === window || !port) return;
         const peer = URL.parse(event.origin);
+        const tenantPort = location.hostname.endsWith(".resq.localhost") ? "5174" : "";
         if (!peer || !location.hostname.startsWith("admin.") ||
-            peer.protocol !== location.protocol || peer.port !== location.port) return;
+            peer.protocol !== location.protocol || peer.port !== tenantPort) return;
         if (peer.hostname.split(".").slice(1).join(".") !== location.hostname.slice(6)) return;
         if (event.data === topic) { connect(port); return; }
         if (event.data !== lock) return;
